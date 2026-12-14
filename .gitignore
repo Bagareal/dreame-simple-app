@@ -1,0 +1,15 @@
+# Machine-specific paths (Android SDK, build Python) live here and must never be committed.
+local.properties
+.gradle/
+build/
+.idea/
+*.iml
+captures/
+# Built apps and signing material
+dist/
+*.apk
+*.aab
+*.jks
+*.keystore
+__pycache__/
+HANDOFF.md
