@@ -12,6 +12,12 @@ val localProperties = Properties().apply {
     if (file.exists()) file.inputStream().use { load(it) }
 }
 
+// A release is signed with a key that is kept outside the project. local.properties names the file that holds it
+// (signing.properties=/path/to/file with storeFile, storePassword, keyAlias and keyPassword). Without it,
+// assembleRelease produces an unsigned APK.
+val signingFile = localProperties.getProperty("signing.properties")?.let { file(it) }?.takeIf { it.exists() }
+val signingProperties = Properties().apply { signingFile?.inputStream()?.use { load(it) } }
+
 android {
     namespace = "app.dreamesimple"
     compileSdk = 34
@@ -30,9 +36,21 @@ android {
         }
     }
 
+    signingConfigs {
+        if (signingFile != null) {
+            create("release") {
+                storeFile = file(signingProperties.getProperty("storeFile"))
+                storePassword = signingProperties.getProperty("storePassword")
+                keyAlias = signingProperties.getProperty("keyAlias")
+                keyPassword = signingProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            if (signingFile != null) signingConfig = signingConfigs.getByName("release")
         }
     }
 

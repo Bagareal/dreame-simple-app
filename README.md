@@ -6,6 +6,16 @@ large buttons, plain words instead of icons, and only what is needed day to day.
 This is an unofficial app. It is not made or endorsed by Dreame. It talks to the same cloud service
 as the original Dreame Home app, using the same account, so the original app keeps working next to it.
 
+## Download
+
+Get the APK from the [latest release](https://github.com/Bagareal/dreame-simple-app/releases/latest) and open it on your
+Android phone (64-bit, Android 8.0 or newer). Android will ask you to allow installing apps from your browser or file manager,
+because the app does not come from the Play Store.
+
+**Updating:** download the new release and install it over the old one. Your account and settings stay.
+This works because every release is signed with the same key; versions before `0.2.0` were test builds signed
+with a different key, so install `0.2.0` only after uninstalling them.
+
 ![Home, cleaning and paused screens](docs/screenshots/overview.png)
 
 *Screens drawn on a computer with made-up data (a robot called "Robot" and invented shortcut names).*
@@ -84,6 +94,11 @@ Then:
 ./gradlew testDebugUnitTest    # Kotlin tests
 python3 -m unittest discover -s tests/python   # Python bridge tests
 ```
+
+A release build is signed with a key kept outside the project: put its path in `local.properties` as
+`signing.properties=/path/to/signing.properties` (a file with `storeFile`, `storePassword`, `keyAlias` and `keyPassword`),
+raise `versionCode` and `versionName` in `app/build.gradle.kts`, and run `./gradlew assembleRelease`.
+Keep that key: a release signed with another key cannot be installed over an older one.
 
 Install on a phone with USB debugging: `adb install -r app/build/outputs/apk/debug/app-debug.apk`.
 
